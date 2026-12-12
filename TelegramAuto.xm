@@ -3,37 +3,33 @@
 #import <Foundation/Foundation.h>
 
 static BOOL didOpenTelegram = NO;
-static id launchObserver = nil;
+
+static void OpenTelegramOnce(void) {
+    if (didOpenTelegram) return;
+
+    didOpenTelegram = YES;
+
+    NSURL *url = [NSURL URLWithString:
+        @"https://t.me/crackipavip"];
+
+    if (!url) return;
+
+    [[UIApplication sharedApplication]
+        openURL:url
+        options:@{}
+        completionHandler:nil];
+}
 
 __attribute__((constructor))
 static void TelegramAutoInit(void) {
     @autoreleasepool {
-        NSNotificationCenter *center =
-            [NSNotificationCenter defaultCenter];
-
-        launchObserver =
-        [center addObserverForName:
-            UIApplicationDidFinishLaunchingNotification
+        [[NSNotificationCenter defaultCenter]
+            addObserverForName:
+                UIApplicationDidFinishLaunchingNotification
             object:nil
             queue:[NSOperationQueue mainQueue]
             usingBlock:^(NSNotification *notification) {
-
-                if (didOpenTelegram) return;
-
-                didOpenTelegram = YES;
-
-                [center removeObserver:launchObserver];
-                launchObserver = nil;
-
-                NSURL *url = [NSURL URLWithString:
-                    @"https://t.me/crackipavip"];
-
-                if (url) {
-                    [[UIApplication sharedApplication]
-                        openURL:url
-                        options:@{}
-                        completionHandler:nil];
-                }
+                OpenTelegramOnce();
             }];
     }
 }
