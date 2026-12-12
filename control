@@ -1,0 +1,10 @@
+
+Package: com.thang.telegramauto
+Name: TelegramAuto
+Version: 1.0.0
+Architecture: iphoneos-arm64
+Description: Opens Telegram channel once at application launch.
+Maintainer: Thang
+Author: Thang
+Section: Tweaks
+Depends: mobilesubstrate
