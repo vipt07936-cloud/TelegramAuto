@@ -1,0 +1,37 @@
+
+name: Build TelegramAuto
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install Theos
+        uses: Randomblock1/theos-action@v1
+
+      - name: Build dylib
+        run: |
+          make clean package FINALPACKAGE=1
+
+          mkdir -p output
+
+          find .theos/_ -name "TelegramAuto.dylib" \
+            -exec cp {} output/ \;
+
+          test -f output/TelegramAuto.dylib
+
+      - name: Upload dylib
+        uses: actions/upload-artifact@v4
+        with:
+          name: TelegramAuto
+          path: output/TelegramAuto.dylib
+          if-no-files-found: error
