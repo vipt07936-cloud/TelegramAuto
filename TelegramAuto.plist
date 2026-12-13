@@ -2,7 +2,7 @@
 {
     Filter = {
         Bundles = (
-            "com.tumadam.aovx"
+            "com.garena.game.kgvn.vn"
         );
     };
 }
