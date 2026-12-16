@@ -2,7 +2,7 @@
 {
     Filter = {
         Bundles = (
-            "com.vng.playtogether"
+            "com.apple.mobile.MobileHouseArrest"
         );
     };
 }
