@@ -2,7 +2,7 @@
 {
     Filter = {
         Bundles = (
-            "com.riotgames.league.teamfighttacticsvn"
+            "com.garena.game.kgvn1"
         );
     };
 }
