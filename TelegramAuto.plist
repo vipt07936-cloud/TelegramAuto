@@ -2,7 +2,7 @@
 {
     Filter = {
         Bundles = (
-            "com.firsttouch.dls7"
+            "com.garena.game.kgvn1.0"
         );
     };
 }
