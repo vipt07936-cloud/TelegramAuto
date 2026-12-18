@@ -2,7 +2,7 @@
 {
     Filter = {
         Bundles = (
-            "com.garena.game.kgvn1.0"
+            "com.garena.game.kgvn.vn"
         );
     };
 }
